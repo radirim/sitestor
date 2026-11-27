@@ -1,116 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Use – DriveLink - Car Mode &amp; Connect | RMR Solutions</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root { --ink:#0d0d0d; --mid:#555560; --muted:#9999aa; --accent:#1a73e8; --soft:#f7f8fa; --border:rgba(0,0,0,0.08); }
-        body { font-family:'DM Sans',sans-serif; color:var(--ink); background:#fff; line-height:1.7; -webkit-font-smoothing:antialiased; }
-        nav { position:sticky; top:0; z-index:10; background:rgba(255,255,255,0.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); padding:0 6%; height:66px; display:flex; align-items:center; justify-content:space-between; }
-        .logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
-        .dot { width:8px; height:8px; border-radius:50%; background:var(--accent); }
-        .links a { color:var(--mid); text-decoration:none; font-size:0.9rem; padding:7px 14px; border-radius:50px; }
-        .links a:hover { background:var(--soft); color:var(--ink); }
-        main { max-width:780px; margin:0 auto; padding:64px 6% 80px; }
-        .tag { font-size:0.78rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
-        h1 { font-family:'Syne',sans-serif; font-size:2.3rem; font-weight:800; line-height:1.15; letter-spacing:-0.02em; margin-bottom:10px; }
-        .updated { color:var(--muted); font-size:0.9rem; margin-bottom:36px; }
-        h2 { font-family:'Syne',sans-serif; font-size:1.15rem; font-weight:700; margin:34px 0 10px; }
-        p, li { color:var(--mid); font-size:0.98rem; font-weight:300; }
-        p { margin-bottom:12px; }
-        ul { margin:0 0 12px 22px; }
-        li { margin-bottom:6px; }
-        a { color:var(--accent); }
-        .box { background:var(--soft); border:1px solid var(--border); border-radius:14px; padding:18px 22px; margin-top:12px; }
-        .notice { background:#fff7ed; border:1px solid #fed7aa; border-radius:14px; padding:18px 22px; margin:12px 0; }
-        .notice p { color:#7c2d12; margin:0; font-weight:400; }
-        footer { border-top:1px solid var(--border); background:var(--soft); padding:28px 6%; text-align:center; font-size:0.82rem; color:var(--muted); }
-        footer a { color:var(--muted); margin:0 8px; }
-        @media (max-width:700px){ h1{font-size:1.8rem;} .links{display:none;} }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarLink – Terms of Use</title>
+<meta name="description" content="Terms of Use for the CarLink Android app by RMR Solutions, including CarLink PRO subscriptions.">
+<style>
+  :root {
+    --bg: #ffffff; --text: #1c1c1e; --dim: #6b6b70; --line: #e5e5ea;
+    --accent: #1e7bef; --card: #f6f7f9; --warn-bg: #fff4e5; --warn-line: #ffb74d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0f16; --text: #eef1f6; --dim: #9aa3b2; --line: #232a36;
+      --accent: #5aa9ff; --card: #121925; --warn-bg: #2a1f0e; --warn-line: #a86b12;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 8px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+  .meta { color: var(--dim); font-size: 14px; margin: 0; }
+  h2 { font-size: 20px; margin: 34px 0 8px; }
+  p, li { margin: 0 0 10px; }
+  ul { padding-left: 22px; margin: 0 0 10px; }
+  a { color: var(--accent); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+</style>
 </head>
 <body>
-<nav>
-    <a href="index.html" class="logo"><span class="dot"></span>RMR Solutions</a>
-    <div class="links"><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></div>
-</nav>
 <main>
-    <div class="tag">Terms of Use</div>
-    <h1>DriveLink - Car Mode &amp; Connect</h1>
-    <p class="updated">Last updated: November 4, 2026</p>
+  <header>
+    <h1>CarLink – Terms of Use</h1>
+    <p class="meta">Last updated: November 26, 2026 · App: CarLink (com.rmrsolutions.zlinkcarplay) · Publisher: RMR Solutions</p>
+  </header>
 
-    <p>These Terms of Use ("Terms") govern your use of the <strong>DriveLink - Car Mode &amp; Connect</strong> Android app (package <code>com.rmrsolutions.zlinkcarplay</code>, the "App"), provided by RMR Solutions LLC ("RMR Solutions", "we", "us"). Please read them carefully.</p>
+  <p>These Terms of Use ("Terms") govern your use of the CarLink mobile application (the "App") published by RMR Solutions ("we", "us", "our"). By downloading, installing or using the App, or by starting a CarLink PRO subscription, you agree to these Terms. If you do not agree, please do not use the App.</p>
 
-    <h2>1. Acceptance of Terms</h2>
-    <p>By downloading, installing or using the App, you agree to these Terms and to our <a href="privacy.html">Privacy Policy</a>. If you do not agree, do not install or use the App.</p>
+  <h2>1. The App</h2>
+  <p>CarLink turns your phone into a car dashboard. It offers a driving mode with dashboard styles, radio, map and weather, a garage area for maintenance and documents, OBD2 live data with a compatible Bluetooth adapter, and vehicle recall checks. Some features are free; others require a CarLink PRO subscription.</p>
 
-    <h2>2. What the App Does</h2>
-    <p>The App helps you connect your Android phone to a compatible car display or head unit over Bluetooth, USB or Wi-Fi. It provides car screen mirroring, a driving-mode dashboard (including a speedometer and shortcuts for navigation, music and calls), and a setup and troubleshooting guide.</p>
+  <h2>2. Driving safety</h2>
+  <div class="warn">
+    <p><strong>Always keep your eyes on the road.</strong> Set up the App, choose a dashboard and make any changes before you start driving or while the vehicle is safely parked. Do not interact with the phone in a way that distracts you from driving.</p>
+    <p>Obey all traffic laws and local rules on phone use while driving, including rules on phone mounts. Speed, location, map, weather and vehicle data shown by the App can be delayed or inaccurate. Never rely on the App instead of your vehicle's instruments, road signs or your own judgment.</p>
+  </div>
 
-    <div class="notice">
-        <p><strong>Drive safely.</strong> Your attention belongs on the road. Do not operate, set up or watch anything in the App while driving. Set up the connection while the vehicle is stopped and parked, and follow all traffic laws. Video or other distracting content must only be viewed while parked, where the law allows it.</p>
-    </div>
+  <h2>3. Free version and advertising</h2>
+  <p>The free version of the App is supported by advertising provided by Google AdMob. Where required by law (for example in the EEA, the UK and Switzerland), we ask for your consent before showing personalized ads. You can change this choice at any time in the App's settings. Ads are never shown in driving mode. A CarLink PRO subscription removes all ads.</p>
 
-    <h2>3. Compatibility</h2>
-    <p>The App works with many Android head units and car infotainment systems, but we cannot guarantee that it works with every car, head unit, phone or software version. Some features depend on what your car and head unit support. We cannot guarantee a connection, screen output or audio routing on any specific device.</p>
+  <h2>4. CarLink PRO subscriptions</h2>
+  <p>CarLink PRO unlocks, for as long as your subscription is active:</p>
+  <ul>
+    <li>all driving dashboard styles;</li>
+    <li>OBD2 live data;</li>
+    <li>vehicle recall checks by VIN;</li>
+    <li>the App without ads.</li>
+  </ul>
 
-    <h2>4. Permissions</h2>
-    <p>Depending on the features you use, the App may ask for permissions such as:</p>
-    <ul>
-        <li><strong>Bluetooth / nearby devices:</strong> to pair with your car or head unit.</li>
-        <li><strong>Location:</strong> to show speed and support navigation features in driving mode.</li>
-        <li><strong>Phone and contacts:</strong> to place hands-free calls to your chosen contacts.</li>
-        <li><strong>Notifications:</strong> to show connection status and driving-mode alerts.</li>
-        <li><strong>Screen capture or display access:</strong> to mirror your phone screen to your car display, only when you start mirroring.</li>
-    </ul>
-    <p>You can change permissions at any time in your device settings, though some features may then stop working.</p>
+  <div class="card">
+    <table>
+      <tr><th>Plan</th><th>Billing</th><th>Free trial</th></tr>
+      <tr><td>Yearly</td><td>Billed once per year</td><td>3 days for new subscribers</td></tr>
+      <tr><td>Monthly</td><td>Billed once per month</td><td>None</td></tr>
+    </table>
+    <p style="margin:0">The exact price, in your local currency and including applicable taxes, is shown in the App and on the Google Play payment screen before you confirm. Prices may vary by country and may change. Any price change is notified to you by Google Play as required by its policies.</p>
+  </div>
 
-    <h2>5. Speed and Navigation Information</h2>
-    <p>Speed readings, speed alerts and navigation information are estimates based on your phone's sensors and signals. They may be inaccurate or delayed and must not be treated as a substitute for your vehicle's instruments, posted speed limits or official navigation. The App does not replace your own judgment.</p>
+  <p><strong>Payment.</strong> Subscriptions are purchased and billed through your Google Play account. Payment is charged when you confirm the purchase or, if you start a free trial, when the trial ends.</p>
+  <p><strong>Free trial.</strong> The yearly plan includes a 3-day free trial for eligible new subscribers. Unless you cancel at least 24 hours before the trial ends, the trial converts to a paid yearly subscription and the yearly price is charged. Only one free trial is available per Google account.</p>
+  <p><strong>Automatic renewal.</strong> Subscriptions renew automatically at the end of each billing period (one month or one year) at the then-current price. Renewal continues until you cancel.</p>
+  <p><strong>How to cancel.</strong> Cancel at any time in the Google Play Store app: <em>Profile → Payments &amp; subscriptions → Subscriptions → CarLink → Cancel subscription</em>, or via the "Manage subscription" option in the App's settings. Uninstalling the App does not cancel a subscription. After cancellation you keep PRO access until the end of the current billing period, and you will not be charged again.</p>
+  <p><strong>Refunds.</strong> Payments are handled by Google Play. Refunds are subject to the <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">Google Play refund policy</a>. You can ask for a refund through Google Play, or contact us and we will help where we can. Nothing in these Terms limits any refund or withdrawal rights you have under the consumer law of your country.</p>
+  <p><strong>Restore purchases.</strong> If you reinstall the App or change device, use "Restore purchases" in the App's settings while signed in with the same Google account.</p>
 
-    <h2>6. License</h2>
-    <p>We grant you a personal, non-exclusive, non-transferable, revocable license to use the App on your own devices. You may not copy, modify, reverse engineer, decompile, sell, rent or redistribute the App, or use it in a way that interferes with your vehicle's safety systems, except where applicable law allows it.</p>
+  <h2>5. Third-party data and services</h2>
+  <p>The App shows information from third-party services, including OpenStreetMap / CARTO map tiles, Open-Meteo weather, Radio Browser stations, NHTSA vehicle and recall data, and car images and logos from public sources. This information is provided "as is". We do not guarantee that it is complete, accurate or available at all times. Recall results apply mainly to vehicles sold in the United States; always confirm with your vehicle manufacturer or dealer.</p>
+  <p>OBD2 data depends on your vehicle and adapter. It is for information only and is not a professional vehicle diagnosis.</p>
 
-    <h2>7. Acceptable Use</h2>
-    <ul>
-        <li>Use the App only with vehicles and devices that you own or are authorized to use.</li>
-        <li>Do not use the App in any way that is unlawful or that could distract you or others while driving.</li>
-        <li>Do not attempt to bypass, modify or interfere with vehicle, head unit or third-party software protections.</li>
-    </ul>
+  <h2>6. Acceptable use</h2>
+  <p>You agree not to copy, modify, reverse engineer, resell or redistribute the App; not to bypass ad, subscription or security features; and not to use the App in any unlawful way.</p>
 
-    <h2>8. No Affiliation</h2>
-    <p>DriveLink is an independent app. It is <strong>not affiliated with, endorsed by or sponsored by</strong> Zlink, MirrorLink, Apple, Google or any car or head unit manufacturer. All trademarks belong to their respective owners and are used only to describe compatibility or functionality. References to other car-connection systems are for description only.</p>
+  <h2>7. Intellectual property</h2>
+  <p>The App, its design, dashboards, text and graphics belong to RMR Solutions or its licensors. We grant you a personal, non-exclusive, non-transferable licence to use the App on devices you own or control, in line with these Terms and the Google Play Terms of Service. Car brand names and logos belong to their respective owners and are shown for identification only.</p>
 
-    <h2>9. Advertising and Third-Party Services</h2>
-    <p>The App may display ads and may use third-party services (for example, advertising and analytics providers). Those providers may process certain device information under their own policies. See our <a href="privacy.html">Privacy Policy</a> for details.</p>
+  <h2>8. Privacy</h2>
+  <p>Our <a href="https://rmrsolutions.online/privacy.html">Privacy Policy</a> explains how the App handles your data, including location, contacts used inside the dashboard, advertising and subscriptions.</p>
 
-    <h2>10. Disclaimer of Warranties</h2>
-    <p>The App is provided "as is" and "as available", without warranties of any kind, whether express or implied, including uninterrupted operation, compatibility, accuracy or fitness for a particular purpose.</p>
+  <h2>9. Disclaimer and limitation of liability</h2>
+  <p>The App is provided "as is" and "as available". To the fullest extent permitted by law, we make no warranties of any kind. We are not liable for indirect, incidental or consequential damages, or for any accident, fine, damage or loss arising from the use of the App while driving. Nothing in these Terms excludes liability that cannot be excluded by law.</p>
 
-    <h2>11. Limitation of Liability</h2>
-    <p>To the maximum extent permitted by law, RMR Solutions will not be liable for any indirect, incidental, special, consequential or punitive damages, for accidents, injuries, traffic violations or vehicle damage, or for loss of data or profits, arising from your use of the App. Nothing in these Terms limits liability that cannot be limited by law.</p>
+  <h2>10. Changes</h2>
+  <p>We may update the App and these Terms from time to time. When we do, we will change the "Last updated" date above. Continuing to use the App after a change means you accept the updated Terms. Changes do not affect a subscription period you have already paid for.</p>
 
-    <h2>12. Changes and Termination</h2>
-    <p>We may update the App or these Terms at any time. When we do, we will change the "Last updated" date above. Continued use after an update means you accept the new Terms. You may stop using the App at any time by uninstalling it. We may suspend or end access if you breach these Terms.</p>
+  <h2>11. Termination</h2>
+  <p>You can stop using the App at any time. We may suspend access if you breach these Terms. Active subscriptions stay governed by Google Play's rules.</p>
 
-    <h2>13. Governing Law</h2>
-    <p>These Terms are governed by the laws of the State of Montana, United States, without regard to conflict-of-law rules. If you are a consumer, you also keep any mandatory consumer rights you have under the laws of your country of residence.</p>
+  <h2>12. Contact</h2>
+  <p>Questions about these Terms or your subscription: <a href="mailto:support@rmr.com">support@rmr.com</a></p>
 
-    <h2>14. Contact</h2>
-    <div class="box">
-        <p style="margin:0;"><strong>RMR Solutions LLC</strong><br>
-        1001 S Main St Pmb 600, Kalispell, MT 59901-1498, United States<br>
-        Email: <a href="mailto:info@rmrsolutions.online">info@rmrsolutions.online</a></p>
-    </div>
+  <footer>© 2026 RMR Solutions. All rights reserved.</footer>
 </main>
-<footer>
-    <div>
-        <a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a>
-    </div>
-    <p style="margin-top:10px;">© 2026 RMR Solutions. All rights reserved.</p>
-</footer>
 </body>
 </html>
