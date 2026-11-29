@@ -1,341 +1,402 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Use - RMR Solutions</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        :root {
-            --bg: #ffffff;
-            --bg-soft: #f7f8fa;
-            --ink: #0d0d0d;
-            --ink-mid: #555560;
-            --ink-muted: #9999aa;
-            --accent: #1a73e8;
-            --accent-soft: #e8f0fe;
-            --accent-dark: #0d47a1;
-            --border: rgba(0,0,0,0.07);
-            --radius-md: 14px;
-            --radius-lg: 22px;
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--bg);
-            color: var(--ink);
-            line-height: 1.65;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* ── NAV ── */
-        nav {
-            position: sticky; top: 0; z-index: 100;
-            background: rgba(255,255,255,0.92);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border);
-            padding: 0 6%;
-            display: flex; align-items: center; justify-content: space-between;
-            height: 66px;
-        }
-        .logo {
-            font-family: 'Syne', sans-serif;
-            font-weight: 800; font-size: 1.2rem;
-            letter-spacing: 0.02em; color: var(--ink);
-            text-decoration: none; display: flex; align-items: center; gap: 10px;
-        }
-        .logo-dot {
-            width: 8px; height: 8px; border-radius: 50%;
-            background: var(--accent); display: inline-block;
-        }
-        .nav-links { display: flex; align-items: center; gap: 6px; }
-        .nav-links a {
-            color: var(--ink-mid); text-decoration: none;
-            padding: 7px 16px; border-radius: 50px;
-            font-size: 0.9rem; font-weight: 400;
-            transition: background 0.2s, color 0.2s;
-        }
-        .nav-links a:hover { background: var(--bg-soft); color: var(--ink); }
-        .nav-links a.active { color: var(--ink); font-weight: 500; }
-        .nav-cta {
-            background: var(--ink) !important; color: #fff !important;
-            font-weight: 500 !important;
-        }
-        .nav-cta:hover { background: #222 !important; }
-
-        /* ── PAGE HEADER ── */
-        .page-header {
-            background: var(--bg-soft);
-            border-bottom: 1px solid var(--border);
-            padding: 60px 8% 52px;
-        }
-        .page-header-inner { max-width: 780px; margin: 0 auto; }
-        .back-link {
-            display: inline-flex; align-items: center; gap: 6px;
-            color: var(--ink-mid); text-decoration: none;
-            font-size: 0.85rem; margin-bottom: 24px;
-            transition: color 0.2s;
-        }
-        .back-link:hover { color: var(--ink); }
-        .badge {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: var(--accent-soft); color: var(--accent-dark);
-            font-size: 0.78rem; font-weight: 500;
-            padding: 5px 13px; border-radius: 50px;
-            margin-bottom: 20px; letter-spacing: 0.03em;
-        }
-        .page-header h1 {
-            font-family: 'Syne', sans-serif;
-            font-size: 2.6rem; font-weight: 800;
-            line-height: 1.1; letter-spacing: -0.02em;
-            color: var(--ink); margin-bottom: 14px;
-        }
-        .page-header .meta {
-            font-size: 0.88rem; color: var(--ink-muted); font-weight: 300;
-        }
-
-        /* ── CONTENT ── */
-        .content-wrap {
-            max-width: 780px; margin: 0 auto;
-            padding: 60px 8% 100px;
-        }
-
-        .intro-box {
-            background: var(--bg-soft); border: 1px solid var(--border);
-            border-radius: var(--radius-lg); padding: 28px 32px;
-            margin-bottom: 52px;
-            font-size: 0.95rem; color: var(--ink-mid); line-height: 1.75;
-        }
-        .intro-box p + p { margin-top: 10px; }
-
-        .policy-section { margin-bottom: 44px; }
-
-        .section-num {
-            font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
-            color: var(--accent); text-transform: uppercase; margin-bottom: 8px;
-        }
-
-        .policy-section h2 {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.25rem; font-weight: 700;
-            color: var(--ink); margin-bottom: 14px;
-            padding-bottom: 12px; border-bottom: 1px solid var(--border);
-        }
-
-        .policy-section p {
-            font-size: 0.95rem; color: var(--ink-mid);
-            line-height: 1.75; margin-bottom: 12px; font-weight: 300;
-        }
-        .policy-section p:last-child { margin-bottom: 0; }
-
-        .policy-list {
-            list-style: none; display: flex; flex-direction: column;
-            gap: 10px; margin: 14px 0;
-        }
-        .policy-list li {
-            display: flex; gap: 12px; align-items: flex-start;
-            font-size: 0.92rem; color: var(--ink-mid); font-weight: 300; line-height: 1.65;
-        }
-        .policy-list li::before {
-            content: '';
-            width: 6px; height: 6px; border-radius: 50%;
-            background: var(--accent); flex-shrink: 0; margin-top: 8px;
-        }
-
-        .sub-section { margin-top: 20px; }
-        .sub-section h3 {
-            font-family: 'Syne', sans-serif;
-            font-size: 1rem; font-weight: 700;
-            color: var(--ink); margin-bottom: 10px;
-        }
-
-        .contact-card {
-            background: var(--ink); border-radius: var(--radius-lg);
-            padding: 36px 40px; margin-top: 52px;
-            display: flex; justify-content: space-between; align-items: center; gap: 24px;
-        }
-        .contact-card h3 {
-            font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700;
-            color: #fff; margin-bottom: 6px;
-        }
-        .contact-card p { font-size: 0.88rem; color: rgba(255,255,255,0.5); }
-        .btn-contact {
-            background: #fff; color: var(--ink);
-            padding: 12px 26px; border-radius: 50px;
-            text-decoration: none; font-weight: 600; font-size: 0.88rem;
-            white-space: nowrap; transition: transform 0.2s;
-            display: inline-flex; align-items: center; gap: 8px;
-        }
-        .btn-contact:hover { transform: translateY(-2px); }
-
-        /* ── FOOTER ── */
-        footer {
-            background: var(--bg-soft); border-top: 1px solid var(--border);
-            padding: 30px 8%;
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 0.8rem; color: var(--ink-muted);
-        }
-        footer a { color: var(--ink-muted); text-decoration: none; }
-        footer a:hover { color: var(--ink); }
-        .footer-links { display: flex; gap: 20px; }
-
-        @media (max-width: 700px) {
-            .page-header h1 { font-size: 1.9rem; }
-            .nav-links { display: none; }
-            .contact-card { flex-direction: column; align-items: flex-start; }
-            footer { flex-direction: column; gap: 12px; text-align: center; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="google-site-verification" content="aHzD68AAgCx3hw-qgLFbc_8JQgovWCoz8eBDto3Mtck">
+<title>Terms of Use – Scrollo – Long Screenshot | RMR Solutions</title>
+<meta name="description" content="Terms of Use for Scrollo – Long Screenshot (com.rmr.longscreen), an Android app by RMR Solutions.">
+<meta name="theme-color" content="#1F6BFF">
+<link rel="canonical" href="https://rmrsolutions.online/scrollo.term.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234C8DFF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231A5CFF%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23lg%29%22/%3E%3Cpath%20d%3D%22M21%2046V18h12.5c6.4%200%2010.5%203.6%2010.5%209.1%200%204-2.2%206.9-5.8%208.2L45%2046h-7.6l-6-10H28v10h-7zm7-16h5.2c2.6%200%204.1-1.3%204.1-3.4S35.8%2023.3%2033.2%2023.3H28V30z%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2217%22%20r%3D%224%22%20fill%3D%22%239CF0C8%22/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Terms of Use – Scrollo – Long Screenshot | RMR Solutions">
+<meta property="og:description" content="Terms of Use for Scrollo – Long Screenshot (com.rmr.longscreen), an Android app by RMR Solutions.">
+<meta property="og:url" content="https://rmrsolutions.online/scrollo.term.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://play-lh.googleusercontent.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1F6BFF;--blue2:#4C8DFF;--blue-d:#1550D8;--ink:#0B1324;--ink2:#2A3448;--muted:#5D687D;--line:#E5EAF3;--bg:#F5F8FD;--soft:#EDF3FF;--mint:#16B47E;--r:20px;--sh:0 1px 2px rgba(16,32,72,.04),0 8px 24px -12px rgba(16,32,72,.12);--sh2:0 2px 4px rgba(16,32,72,.04),0 24px 48px -20px rgba(31,107,255,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink2);background:#fff;line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--blue);text-decoration:none}
+.ic{width:20px;height:20px;flex:none}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+.hl{background:linear-gradient(90deg,var(--blue),var(--blue2));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.hdr.scrolled{border-color:var(--line);box-shadow:0 6px 20px -16px rgba(16,32,72,.3)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:17px;letter-spacing:-.01em}
+.brand svg{width:34px;height:34px;border-radius:10px;box-shadow:0 6px 16px -6px rgba(31,107,255,.6)}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-top:-3px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{color:var(--ink2);font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:10px;transition:background .15s,color .15s}
+.nav a:hover{background:var(--soft);color:var(--blue)}
+.nav a.active{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15px;border-radius:999px;padding:12px 22px;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-p{background:linear-gradient(180deg,#3A80FF,var(--blue));color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 10px 24px -10px rgba(31,107,255,.8)}
+.btn-p:hover{box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 14px 30px -10px rgba(31,107,255,.9);transform:translateY(-1px)}
+.btn-g{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:var(--sh)}
+.btn-g:hover{border-color:#cfd9ee;transform:translateY(-1px)}
+.btn-sm{padding:9px 16px;font-size:14px}
+.nav .btn{margin-left:8px;color:#fff;padding:10px 18px}
+.nav .btn:hover{background:var(--blue-d);color:#fff}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);align-items:center;justify-content:center;cursor:pointer}
+@media (max-width:920px){
+ .burger{display:inline-flex}
+ .nav{position:fixed;inset:68px 0 auto 0;flex-direction:column;align-items:stretch;gap:2px;background:#fff;padding:12px 20px 22px;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -20px rgba(16,32,72,.25);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.2s}
+ .nav.open{transform:none;opacity:1;pointer-events:auto}
+ .nav a{padding:13px 14px;font-size:16px}
+ .nav .btn{margin:8px 0 0;padding:14px}
+}
+/* common */
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--blue);background:var(--soft);border:1px solid #DCE7FF;padding:6px 14px;border-radius:999px;letter-spacing:.01em}
+.tag .dot{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(31,107,255,.15)}
+section{position:relative}
+.sec{padding:96px 0}
+.sec-alt{background:var(--bg)}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 52px}
+.sec-head h2{font-size:clamp(30px,4.4vw,44px);margin:16px 0 14px}
+.sec-head p{color:var(--muted);font-size:17px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0}
+/* hero */
+.hero{padding:72px 0 0;overflow:hidden;background:radial-gradient(1200px 500px at 50% -10%,#EAF2FF 0%,rgba(234,242,255,0) 70%)}
+.hero .wrap{position:relative;z-index:1;text-align:center}
+.hero h1{font-size:clamp(36px,6.4vw,66px);max-width:880px;margin:22px auto 20px}
+.hero h1 .pill{display:inline-flex;vertical-align:middle;width:1.5em;height:.82em;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--blue2));position:relative;margin:0 .08em;box-shadow:0 8px 20px -8px rgba(31,107,255,.7)}
+.hero h1 .pill:after{content:"";position:absolute;right:.09em;top:.09em;width:.64em;height:.64em;border-radius:50%;background:#fff}
+.hero .sub{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:620px;margin:0 auto 32px}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;justify-content:center;gap:clamp(18px,5vw,56px);flex-wrap:wrap;margin:40px auto 0}
+.stat b{display:block;font-size:clamp(24px,3vw,30px);color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.stat span{font-size:13.5px;color:var(--muted);font-weight:600}
+.orbit{position:relative;width:min(760px,100%);aspect-ratio:2/1;margin:48px auto 0}
+.orbit .rings{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:76%;aspect-ratio:2/1;border-radius:999px 999px 0 0;
+ background:radial-gradient(circle at 50% 100%,#fff 0 26%,#E3EDFF 26.4% 27%,transparent 27.4%),radial-gradient(circle at 50% 100%,rgba(76,141,255,.20) 0 50%,rgba(255,255,255,0) 50.4%),radial-gradient(circle at 50% 100%,#EEF4FF 0 70%,transparent 70.5%),radial-gradient(circle at 50% 100%,rgba(31,107,255,.10) 0 100%,transparent 100%);
+ box-shadow:0 -1px 0 #DCE7FF inset}
+.orbit .rings:before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px dashed #C9DAFF;border-bottom:0}
+.orbit .core{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:clamp(14px,3vw,28px)}
+.orbit .core svg{width:clamp(56px,10vw,84px);height:auto;border-radius:22%;box-shadow:0 18px 40px -12px rgba(31,107,255,.7)}
+.orbit .core span{font-size:13px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:999px;box-shadow:var(--sh);white-space:nowrap}
+.orbit .core span i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:6px;vertical-align:1px;box-shadow:0 0 0 3px rgba(22,180,126,.18)}
+.orbit a.o{position:absolute;width:clamp(42px,8.4vw,66px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:24%;background:#fff;padding:4px;box-shadow:0 12px 28px -10px rgba(16,32,72,.35);transition:transform .25s;animation:fl 6s ease-in-out infinite}
+.orbit a.o img{border-radius:20%;width:100%;height:100%;object-fit:cover}
+.orbit a.o:hover{transform:translate(-50%,-50%) scale(1.12)}
+@keyframes fl{0%,100%{margin-top:0}50%{margin-top:-6px}}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;position:relative;z-index:2}
+.strip .wrap{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,44px);flex-wrap:wrap;padding:22px 0;color:#8A94A8;font-weight:700;font-size:15px}
+.strip .wrap span{display:inline-flex;align-items:center;gap:8px}
+.strip .wrap span:before{content:"";width:6px;height:6px;border-radius:2px;background:#C5D4F2}
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.app{padding:22px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .25s,border-color .2s}
+.app:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:#D3E0FA}
+.app-top{display:flex;gap:14px;align-items:center}
+.app-top img{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 18px -8px rgba(16,32,72,.4);flex:none;background:var(--soft)}
+.app-top h3{font-size:16.5px;letter-spacing:-.01em;line-height:1.3}
+.chip{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;color:var(--blue);background:var(--soft);padding:3px 10px;border-radius:999px}
+.app p{color:var(--muted);font-size:14.5px;flex:1}
+.app-links{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.app-links .btn-sm{padding-inline:12px}
+.lnk{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink2);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;transition:.15s}
+.lnk:hover{color:var(--blue);border-color:#CFDCF7;background:var(--soft)}
+.lnk .ic{width:15px;height:15px}
+.more{text-align:center;margin-top:36px}
+/* services */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{padding:28px}
+.svc .ibox{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--blue);background:linear-gradient(180deg,#F3F7FF,#E5EEFF);border:1px solid #DCE7FF;margin-bottom:18px}
+.svc .ibox .ic{width:22px;height:22px}
+.svc h3{font-size:18px;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:15px}
+/* integrate */
+.integ{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,16px);padding:14px clamp(12px,2vw,22px);background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh2);width:max-content;max-width:100%;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.integ::-webkit-scrollbar{display:none}
+.integ a{flex:none;width:clamp(40px,6vw,54px);aspect-ratio:1;border-radius:14px;overflow:hidden;transition:transform .2s}
+.integ a:hover{transform:translateY(-3px)}
+.integ a.mid{width:clamp(54px,8vw,72px);border-radius:20px;box-shadow:0 0 0 6px var(--soft),0 0 0 7px #CFDDFB}
+.stack{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px}
+.stack span{font-size:14px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line);padding:9px 16px;border-radius:999px;box-shadow:var(--sh)}
+/* about */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.about h2{font-size:clamp(30px,4vw,42px);margin:16px 0 16px}
+.about .lead{color:var(--muted);font-size:17px;margin-bottom:22px}
+.checks{list-style:none;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:var(--ink2)}
+.checks li .ic{width:22px;height:22px;padding:4px;border-radius:50%;background:#E3F7EF;color:var(--mint);margin-top:1px}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.block{padding:22px}
+.block .ic{color:var(--blue);width:22px;height:22px;margin-bottom:12px}
+.block h3{font-size:16px;margin-bottom:6px}
+.block p{font-size:14px;color:var(--muted)}
+/* trust */
+.trust{position:relative;overflow:hidden;border-radius:28px;padding:clamp(32px,6vw,64px);background:linear-gradient(140deg,#1550D8 0%,#1F6BFF 45%,#5B97FF 100%);color:#DCE8FF;box-shadow:0 30px 60px -30px rgba(31,107,255,.7)}
+.trust:before{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 85% 0%,rgba(255,255,255,.25),transparent 70%),radial-gradient(400px 300px at 0% 100%,rgba(156,240,200,.18),transparent 70%)}
+.trust>*{position:relative}
+.trust h2{color:#fff;font-size:clamp(28px,4vw,42px);max-width:620px;margin:16px 0 14px}
+.trust .tag{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff}
+.trust .tag .dot{background:#9CF0C8;box-shadow:0 0 0 4px rgba(156,240,200,.25)}
+.trust>p{max-width:600px;font-size:17px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:36px 0 30px}
+.tcard{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:22px;backdrop-filter:blur(6px)}
+.tcard .ic{color:#fff;width:24px;height:24px;margin-bottom:12px}
+.tcard h3{color:#fff;font-size:16.5px;margin-bottom:6px}
+.tcard p{font-size:14.5px}
+.trust .btn-g{border:0}
+.trust .btn-o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.trust .btn-o:hover{background:rgba(255,255,255,.12)}
+/* cta */
+.cta{text-align:center;padding:64px 24px;border-radius:28px;background:radial-gradient(600px 220px at 50% 0%,#E4EEFF,transparent 70%),var(--bg);border:1px solid var(--line)}
+.cta h2{font-size:clamp(26px,3.6vw,38px);margin:14px 0 10px}
+.cta p{color:var(--muted);margin-bottom:26px;font-size:17px}
+/* footer */
+.ftr{background:#0B1324;color:#9AA6BD;padding:64px 0 28px;margin-top:96px;font-size:14.5px}
+.ftr .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:36px}
+.ftr .brand{color:#fff}
+.ftr .brand small{color:#7F8BA3}
+.ftr p.d{margin:16px 0 18px;max-width:320px}
+.ftr h4{color:#fff;font-size:14px;margin-bottom:14px;letter-spacing:.02em}
+.ftr ul{list-style:none;display:grid;gap:9px}
+.ftr a{color:#9AA6BD;transition:color .15s}
+.ftr a:hover{color:#fff}
+.ftr .mail{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600}
+.ftr .bottom{border-top:1px solid #1E2940;margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px}
+/* legal */
+.lhero{padding:52px 0 44px;background:radial-gradient(900px 340px at 50% -20%,#E6EFFF 0%,transparent 70%),#fff;border-bottom:1px solid var(--line);text-align:center}
+.crumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:13.5px;color:var(--muted);font-weight:600;margin-bottom:18px}
+.crumbs a{color:var(--muted)}.crumbs a:hover{color:var(--blue)}
+.lhero h1{font-size:clamp(32px,5vw,50px);margin:16px 0 10px}
+.lhero .upd{color:var(--muted);font-weight:600;font-size:14.5px}
+.appchip{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);border-radius:18px;padding:8px 16px 8px 8px;margin:6px 0 16px;text-align:left}
+.appchip img{width:46px;height:46px;border-radius:12px}
+.appchip b{display:block;color:var(--ink);font-size:15px;line-height:1.3}
+.appchip a{font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.appchip a .ic{width:14px;height:14px}
+.switch{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:22px;gap:2px}
+.switch a{padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px;color:var(--muted)}
+.switch a.on{background:#fff;color:var(--blue);box-shadow:var(--sh)}
+.ldoc{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start;padding:48px 0 0}
+.toc{position:sticky;top:92px;padding:20px}
+.toc h4,.toc summary{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;margin-bottom:10px;list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;display:grid;gap:2px;max-height:calc(100vh - 220px);overflow:auto}
+.toc a{display:flex;gap:10px;font-size:14px;color:var(--ink2);font-weight:600;padding:7px 10px;border-radius:10px;line-height:1.35}
+.toc a span{color:#9BA7BD;font-variant-numeric:tabular-nums;font-weight:700}
+.toc a:hover,.toc a.on{background:var(--soft);color:var(--blue)}
+.toc a.on span{color:var(--blue)}
+.prose{padding:clamp(24px,4vw,48px);counter-reset:s;min-width:0;overflow-wrap:anywhere}
+.prose>*+*{margin-top:14px}
+.prose h2{counter-increment:s;font-size:clamp(20px,2.4vw,24px);margin-top:44px;padding-top:28px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:baseline;scroll-margin-top:96px}
+.prose h2:before{content:counter(s,decimal-leading-zero);font-size:13px;font-weight:800;color:var(--blue);background:var(--soft);border:1px solid #DCE7FF;border-radius:8px;padding:3px 8px;letter-spacing:0;transform:translateY(-3px)}
+.prose>h2:first-child{margin-top:0;padding-top:0;border-top:0}
+.prose h3{font-size:17px;margin-top:26px}
+.prose p,.prose li{color:#3B4660;font-size:16px}
+.prose p.lead{font-size:17.5px;color:var(--ink2)}
+.prose ul{padding-left:4px;list-style:none;display:grid;gap:9px}
+.prose ul li{position:relative;padding-left:24px}
+.prose ul li:before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:3px;background:var(--blue2);opacity:.8}
+.prose a{font-weight:600;text-decoration:underline;text-decoration-color:#BFD3FF;text-underline-offset:3px}
+.prose strong{color:var(--ink)}
+.note{background:linear-gradient(180deg,#F4F8FF,#EEF4FF);border:1px solid #D8E5FF;border-left:4px solid var(--blue);border-radius:14px;padding:18px 20px;color:var(--ink2)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:360px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+th{background:var(--bg);color:var(--ink);font-weight:700}
+tr:last-child td{border-bottom:0}
+.addr{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-style:normal;color:var(--ink2)}
+.addr b{color:var(--ink)}
+.doclist{display:grid;gap:10px;margin-top:16px}
+.docrow{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:border-color .15s,box-shadow .2s}
+.docrow:hover{border-color:#D3E0FA;box-shadow:var(--sh)}
+.docrow img{width:44px;height:44px;border-radius:11px;flex:none}
+.docrow .nm{flex:1;min-width:0;font-weight:700;color:var(--ink);font-size:15px;line-height:1.35}
+.docrow .nm small{display:block;color:var(--muted);font-weight:600;font-size:12.5px}
+.docrow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.prose .docrow a{text-decoration:none}
+.related{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.related a{display:flex;align-items:center;gap:14px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none!important;transition:.2s}
+.related a:hover{border-color:#CFDCF7;box-shadow:var(--sh2)}
+.related a .ibox{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--blue);flex:none}
+.related a small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+/* contact */
+.cgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;align-items:start;margin-top:44px}
+.cinfo{display:grid;gap:14px}
+.ci{display:flex;gap:16px;align-items:center;padding:20px}
+.ci .ibox{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--blue);flex:none}
+.ci small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+.ci b{color:var(--ink);font-size:15.5px;word-break:break-all}
+.form{padding:clamp(22px,4vw,36px)}
+.form h2{font-size:24px;margin-bottom:6px}
+.form>p{color:var(--muted);margin-bottom:22px}
+.fg{display:grid;gap:7px;margin-bottom:16px}
+.fg label{font-weight:700;font-size:14px;color:var(--ink)}
+.fg input,.fg textarea{font:inherit;font-size:16px;color:var(--ink);padding:13px 15px;border:1px solid #D9E0EC;border-radius:12px;background:#FBFCFE;transition:border-color .15s,box-shadow .15s;width:100%}
+.fg textarea{min-height:150px;resize:vertical}
+.fg input:focus,.fg textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,107,255,.14);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.error-msg{display:none;background:#FFF1F1;border:1px solid #FFD2D2;color:#C62828;padding:12px 14px;border-radius:12px;font-size:14px;margin-bottom:14px}
+.btn-send{width:100%;padding:15px}
+.btn-send:disabled{opacity:.75;cursor:wait}
+.spinner{display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#success-view{display:none;flex-direction:column;align-items:center;text-align:center;padding:40px 10px;gap:10px}
+#success-view .ok{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#E3F7EF;color:var(--mint);margin-bottom:6px}
+#success-view .ok .ic{width:32px;height:32px}
+#success-view h2{font-size:24px}
+#success-view p{color:var(--muted)}
+.bar{width:100%;max-width:260px;height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:12px}
+#progress-bar{height:100%;width:0;background:var(--blue);transition:width 2.9s linear}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* responsive */
+@media (max-width:1020px){.apps,.grid3{grid-template-columns:1fr 1fr}.ftr .cols{grid-template-columns:1fr 1fr}.tgrid{grid-template-columns:1fr}}
+@media (max-width:900px){.about{grid-template-columns:1fr;gap:36px}.ldoc{grid-template-columns:1fr;gap:16px;padding-top:28px}.toc{position:static}.toc ol{max-height:none}.toc:not([open]) summary{margin-bottom:0}.cgrid{grid-template-columns:1fr}}
+@media (max-width:640px){
+ body{font-size:15.5px}
+ .sec{padding:68px 0}.sec-head{margin-bottom:36px}
+ .apps,.grid3,.blocks,.related,.row2{grid-template-columns:1fr}
+ .hero{padding-top:44px}.hero .ctas .btn{flex:1 1 100%}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;max-width:340px}
+ .orbit{margin-top:36px}
+ .ftr{margin-top:68px}.ftr .cols{grid-template-columns:1fr;gap:28px}
+ .docrow{flex-wrap:wrap}.docrow .acts{width:100%;justify-content:flex-start;padding-left:58px}
+ .prose h2{flex-direction:column;gap:8px}.prose h2:before{transform:none}
+ .switch{width:100%}.switch a{flex:1;text-align:center;padding:9px 8px}
+ .appchip{max-width:100%}
+ .app-links{grid-template-columns:1fr 1fr}.app-links .btn-sm{grid-column:1/-1}.app-links .lnk{justify-content:center}
+}
+</style>
 </head>
 <body>
+<header class="hdr">
+ <div class="wrap">
+  <a class="brand" href="index.html" aria-label="RMR Solutions home"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#1A5CFF"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M21 46V18h12.5c6.4 0 10.5 3.6 10.5 9.1 0 4-2.2 6.9-5.8 8.2L45 46h-7.6l-6-10H28v10h-7zm7-16h5.2c2.6 0 4.1-1.3 4.1-3.4S35.8 23.3 33.2 23.3H28V30z" fill="#fff"/><circle cx="48" cy="17" r="4" fill="#9CF0C8"/></svg><span>RMR Solutions<small>Android Studio</small></span></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" data-m='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' data-c='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav">
+   <a href="index.html">Home</a>
+   <a href="index.html#apps">Apps</a>
+   <a href="index.html#services">Services</a>
+   <a href="index.html#about">About</a>
+   <a href="privacy.html">Privacy</a>
+   <a href="terms.html">Terms of Use</a>
+   <a class="btn btn-p" href="contact.html">Contact Us <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="lhero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="terms.html">Terms of Use</a><span>/</span><span>Scrollo</span></nav>
+<span class="tag"><span class="dot"></span>Legal</span>
+<h1>Terms of Use</h1>
+<div><div class="appchip"><img src="https://play-lh.googleusercontent.com/gE0-_ikbH1rZg08iS-VTapqt3mSwjC3wQYVyz4Gh7BFov2w58AgUKV3IuocNI3sVmNGYXvIe7YFykYe4bdac=s256-rw" alt="Scrollo – Long Screenshot icon" width="46" height="46">
+<div><b>Scrollo – Long Screenshot</b><a href="https://play.google.com/store/apps/details?id=com.rmr.longscreen" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.3c-.3.3-.4.7-.4 1.3v16.8c0 .5.1 1 .4 1.3l9.3-9.7z"/><path fill="#00F076" d="M16 15.2l-3.1-3.2L3.6 21.7c.4.4 1 .4 1.7 0z"/><path fill="#FFC900" d="M20 10.1L16.1 8 12.9 12l3.1 3.2 4-2.2c1.1-.6 1.1-2.3 0-2.9z"/><path fill="#FF3A44" d="M16.1 8L5.3 1.6c-.7-.4-1.3-.3-1.7.1l9.3 10.3z"/></svg>View on Google Play</a></div></div></div>
+<p class="upd">Last updated: November 2026</p>
+<div class="switch"><a href="scrollo.term.html" class="on">Terms of Use</a><a href="privacy.scrollo.html">Privacy Policy</a></div>
+</div></section>
+<div class="wrap ldoc">
+<details class="toc card"><summary>On this page ▾</summary><ol><li><a href="#licence-to-use-our-apps"><span>01</span>Licence to Use Our Apps</a></li><li><a href="#your-content"><span>02</span>Your Content</a></li><li><a href="#ads-and-third-party-services"><span>03</span>Ads and Third-Party Services</a></li><li><a href="#purchases"><span>04</span>Purchases</a></li><li><a href="#intellectual-property"><span>05</span>Intellectual Property</a></li><li><a href="#disclaimer"><span>06</span>Disclaimer</a></li><li><a href="#limitation-of-liability"><span>07</span>Limitation of Liability</a></li><li><a href="#children"><span>08</span>Children</a></li><li><a href="#changes-and-termination"><span>09</span>Changes and Termination</a></li><li><a href="#governing-law"><span>10</span>Governing Law</a></li><li><a href="#contact"><span>11</span>Contact</a></li></ol></details>
+<article class="prose card">
+<p class="lead">These Terms of Use ("Terms") govern your use of any mobile application ("app") published by RMR Solutions ("us", "we", or "our") on the Google Play store, including Scrollo – Long Screenshot.</p>
+<p>By downloading, installing or using our apps, you agree to these Terms and to our <a href="privacy.scrollo.html">Privacy Policy</a>. If you do not agree, please do not use our apps.</p>
+<p>We may update these Terms from time to time. If we make changes, we will revise the date at the top of this page. Continuing to use our apps after a change means you accept the updated Terms.</p>
 
-<!-- NAV -->
-<nav>
-    <a href="index.html" class="logo">
-        <span class="logo-dot"></span>RMR Solutions
-    </a>
-    <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="index.html#services">Services</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="contact.html" class="nav-cta">Contact</a>
-    </div>
-</nav>
+<h2 id="licence-to-use-our-apps">Licence to Use Our Apps</h2>
+<p>We grant you a personal, non-exclusive, non-transferable and revocable licence to use our apps on Android devices that you own or control, for your own personal, non-commercial purposes and in line with these Terms and the Google Play Terms of Service.</p>
+<p>You agree not to:</p>
+<ul>
+<li>Copy, modify, decompile, reverse engineer or try to extract the source code of our apps, except where the law expressly allows it.</li>
+<li>Rent, sell, sublicense or redistribute our apps, or remove any copyright or other notices.</li>
+<li>Use our apps for any unlawful purpose, or in a way that harms other people, our apps or our partners.</li>
+<li>Interfere with, or try to bypass, the ads, security features or normal operation of our apps.</li>
+</ul>
 
-<!-- PAGE HEADER -->
-<div class="page-header">
-    <div class="page-header-inner">
-        <a href="index.html" class="back-link">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            Back to Home
-        </a>
-        <div class="badge">Legal</div>
-        <h1>Terms of Use</h1>
-        <p class="meta">Last Updated: November 2026</p>
-    </div>
+<h2 id="your-content">Your Content</h2>
+<p>Our apps let you work with your own content, such as screenshots, photos, screen recordings, web pages and the images or PDF files you create from them ("Your Content").</p>
+<ul>
+<li>Your Content stays yours. Scrollo processes it on your device; we do not upload it to our servers, and we do not claim any ownership of it.</li>
+<li>You are responsible for Your Content and for how you share it. Only capture, save and share content you have the right to use, and respect the privacy, copyright and other rights of others, including people who appear in chats or images.</li>
+<li>Tools such as blur, pixelate or cover help you hide private information, but you are responsible for checking the result before you share it.</li>
+<li>Keep your own backups. Files saved by our apps live on your device, and uninstalling an app or clearing its data may remove app-specific data such as history lists.</li>
+</ul>
+
+<h2 id="ads-and-third-party-services">Ads and Third-Party Services</h2>
+<p>Our apps are free and are supported by advertising provided by Google AdMob. Ads are shown according to your consent choices where the law requires consent, as described in our Privacy Policy.</p>
+<p>Our apps may contain links to, or let you open, third-party websites and services (for example, a web page you capture, an advertiser's page, or Google Play). We do not control and are not responsible for their content, products or practices; your use of them is governed by their own terms and policies.</p>
+
+<h2 id="purchases">Purchases</h2>
+<p>If an app offers paid features, all payments are processed by Google Play under the Google Play Terms of Service. Refund requests are handled according to Google Play's refund policies and applicable law.</p>
+
+<h2 id="intellectual-property">Intellectual Property</h2>
+<p>Our apps, including their design, code, graphics, names and logos, are owned by RMR Solutions or its licensors and are protected by intellectual property laws. These Terms do not give you any right to use our names, logos or trademarks.</p>
+
+<h2 id="disclaimer">Disclaimer</h2>
+<p>Our apps are provided "as is" and "as available". While we work hard to make them reliable, we do not guarantee that they will always be available, error-free, or that every result (for example, the automatic alignment of screenshots or the capture of a web page) will be perfect for every content or device.</p>
+<p>To the extent permitted by law, we disclaim all warranties, express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement.</p>
+
+<h2 id="limitation-of-liability">Limitation of Liability</h2>
+<p>To the extent permitted by law, RMR Solutions will not be liable for any indirect, incidental, special or consequential damages, or for any loss of data, content, profits or opportunities, arising from your use of or inability to use our apps.</p>
+<p>Nothing in these Terms limits any rights you have as a consumer that cannot be limited under the laws of your country.</p>
+
+<h2 id="children">Children</h2>
+<p>Our general-audience apps, including Scrollo, are not directed at children under 13 (or the applicable age in your country). If you are under the age of majority where you live, please use our apps only with the involvement of a parent or guardian.</p>
+
+<h2 id="changes-and-termination">Changes and Termination</h2>
+<p>We may change, suspend or stop any app or feature at any time. We may also end your licence if you break these Terms. You can stop using our apps at any time by uninstalling them.</p>
+
+<h2 id="governing-law">Governing Law</h2>
+<p>These Terms are governed by the laws of the Kingdom of Morocco, without prejudice to the mandatory consumer protection laws of the country where you live. If any part of these Terms is found unenforceable, the rest remains in effect.</p>
+
+<h2 id="contact">Contact</h2>
+<p>Questions about these Terms: <a href="mailto:info@rmrsolutions.online">info@rmrsolutions.online</a></p>
+
+<div class="related"><a href="privacy.scrollo.html"><span class="ibox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span>Privacy Policy<small>Scrollo</small></span></a>
+<a href="terms.html"><span class="ibox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span>General Terms of Use<small>All RMR Solutions apps</small></span></a></div>
+</article>
 </div>
-
-<!-- CONTENT -->
-<div class="content-wrap">
-
-    <div class="intro-box">
-        <p>These Terms of Use ("Terms") govern your use of any mobile application ("app") published by <strong>RMR Solutions</strong> ("us", "we", or "our") on the Google Play store, including <strong>Scrollo – Long Screenshot</strong>.</p>
-        <p>By downloading, installing or using our apps, you agree to these Terms and to our <a href="privacy.html">Privacy Policy</a>. If you do not agree, please do not use our apps.</p>
-        <p>We may update these Terms from time to time. If we make changes, we will revise the date at the top of this page. Continuing to use our apps after a change means you accept the updated Terms.</p>
-    </div>
-
-    <!-- 1 -->
-    <div class="policy-section">
-        <div class="section-num">Section 01</div>
-        <h2>Licence to Use Our Apps</h2>
-        <p>We grant you a personal, non-exclusive, non-transferable and revocable licence to use our apps on Android devices that you own or control, for your own personal, non-commercial purposes and in line with these Terms and the Google Play Terms of Service.</p>
-        <p>You agree not to:</p>
-        <ul class="policy-list">
-            <li>Copy, modify, decompile, reverse engineer or try to extract the source code of our apps, except where the law expressly allows it.</li>
-            <li>Rent, sell, sublicense or redistribute our apps, or remove any copyright or other notices.</li>
-            <li>Use our apps for any unlawful purpose, or in a way that harms other people, our apps or our partners.</li>
-            <li>Interfere with, or try to bypass, the ads, security features or normal operation of our apps.</li>
-        </ul>
-    </div>
-
-    <!-- 2 -->
-    <div class="policy-section">
-        <div class="section-num">Section 02</div>
-        <h2>Your Content</h2>
-        <p>Our apps let you work with your own content, such as screenshots, photos, screen recordings, web pages and the images or PDF files you create from them ("Your Content").</p>
-        <ul class="policy-list">
-            <li>Your Content stays yours. Scrollo processes it on your device; we do not upload it to our servers, and we do not claim any ownership of it.</li>
-            <li>You are responsible for Your Content and for how you share it. Only capture, save and share content you have the right to use, and respect the privacy, copyright and other rights of others, including people who appear in chats or images.</li>
-            <li>Tools such as blur, pixelate or cover help you hide private information, but you are responsible for checking the result before you share it.</li>
-            <li>Keep your own backups. Files saved by our apps live on your device, and uninstalling an app or clearing its data may remove app-specific data such as history lists.</li>
-        </ul>
-    </div>
-
-    <!-- 3 -->
-    <div class="policy-section">
-        <div class="section-num">Section 03</div>
-        <h2>Ads and Third-Party Services</h2>
-        <p>Our apps are free and are supported by advertising provided by Google AdMob. Ads are shown according to your consent choices where the law requires consent, as described in our <a href="privacy.html">Privacy Policy</a>.</p>
-        <p>Our apps may contain links to, or let you open, third-party websites and services (for example, a web page you capture, an advertiser's page, or Google Play). We do not control and are not responsible for their content, products or practices; your use of them is governed by their own terms and policies.</p>
-    </div>
-
-    <!-- 4 -->
-    <div class="policy-section">
-        <div class="section-num">Section 04</div>
-        <h2>Purchases</h2>
-        <p>If an app offers paid features, all payments are processed by Google Play under the Google Play Terms of Service. Refund requests are handled according to Google Play's refund policies and applicable law.</p>
-    </div>
-
-    <!-- 5 -->
-    <div class="policy-section">
-        <div class="section-num">Section 05</div>
-        <h2>Intellectual Property</h2>
-        <p>Our apps, including their design, code, graphics, names and logos, are owned by RMR Solutions or its licensors and are protected by intellectual property laws. These Terms do not give you any right to use our names, logos or trademarks.</p>
-    </div>
-
-    <!-- 6 -->
-    <div class="policy-section">
-        <div class="section-num">Section 06</div>
-        <h2>Disclaimer</h2>
-        <p>Our apps are provided "as is" and "as available". While we work hard to make them reliable, we do not guarantee that they will always be available, error-free, or that every result (for example, the automatic alignment of screenshots or the capture of a web page) will be perfect for every content or device.</p>
-        <p>To the extent permitted by law, we disclaim all warranties, express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement.</p>
-    </div>
-
-    <!-- 7 -->
-    <div class="policy-section">
-        <div class="section-num">Section 07</div>
-        <h2>Limitation of Liability</h2>
-        <p>To the extent permitted by law, RMR Solutions will not be liable for any indirect, incidental, special or consequential damages, or for any loss of data, content, profits or opportunities, arising from your use of or inability to use our apps.</p>
-        <p>Nothing in these Terms limits any rights you have as a consumer that cannot be limited under the laws of your country.</p>
-    </div>
-
-    <!-- 8 -->
-    <div class="policy-section">
-        <div class="section-num">Section 08</div>
-        <h2>Children</h2>
-        <p>Our general-audience apps, including Scrollo, are not directed at children under 13 (or the applicable age in your country). If you are under the age of majority where you live, please use our apps only with the involvement of a parent or guardian.</p>
-    </div>
-
-    <!-- 9 -->
-    <div class="policy-section">
-        <div class="section-num">Section 09</div>
-        <h2>Changes and Termination</h2>
-        <p>We may change, suspend or stop any app or feature at any time. We may also end your licence if you break these Terms. You can stop using our apps at any time by uninstalling them.</p>
-    </div>
-
-    <!-- 10 -->
-    <div class="policy-section">
-        <div class="section-num">Section 10</div>
-        <h2>Governing Law</h2>
-        <p>These Terms are governed by the laws of the Kingdom of Morocco, without prejudice to the mandatory consumer protection laws of the country where you live. If any part of these Terms is found unenforceable, the rest remains in effect.</p>
-    </div>
-
-    <!-- Contact card -->
-    <div class="contact-card">
-        <div>
-            <h3>Have questions about these terms?</h3>
-            <p>Reach out and we'll respond personally — support@rmr.com</p>
-        </div>
-        <a href="contact.html" class="btn-contact">Contact Us →</a>
-    </div>
-
-</div>
-
-<!-- FOOTER -->
-<footer>
-    <span>© 2026 RMR Solutions. All rights reserved.</span>
-    <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Use</a>
-        <a href="contact.html">Contact</a>
-    </div>
+</main>
+<footer class="ftr">
+ <div class="wrap">
+  <div class="cols">
+   <div>
+    <a class="brand" href="index.html"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#1A5CFF"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M21 46V18h12.5c6.4 0 10.5 3.6 10.5 9.1 0 4-2.2 6.9-5.8 8.2L45 46h-7.6l-6-10H28v10h-7zm7-16h5.2c2.6 0 4.1-1.3 4.1-3.4S35.8 23.3 33.2 23.3H28V30z" fill="#fff"/><circle cx="48" cy="17" r="4" fill="#9CF0C8"/></svg><span>RMR Solutions<small>Android Studio</small></span></a>
+    <p class="d">An independent Android studio building simple, fast, privacy-respecting apps.</p>
+    <a class="mail" href="mailto:info@rmrsolutions.online"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>info@rmrsolutions.online</a>
+   </div>
+   <div><h4>Navigation</h4><ul>
+    <li><a href="index.html">Home</a></li><li><a href="index.html#apps">Our Apps</a></li>
+    <li><a href="index.html#services">Services</a></li><li><a href="index.html#about">About</a></li>
+    <li><a href="contact.html">Contact Us</a></li></ul></div>
+   <div><h4>Legal</h4><ul>
+    <li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li>
+    <li><a href="terms.html#terms-of-use-for-each-app">App Terms</a></li><li><a href="privacy.html#privacy-policy-for-each-app">App Privacy</a></li>
+    <li><a href="https://play.google.com/store/apps/dev?id=6882474349811795554" target="_blank" rel="noopener">Google Play</a></li></ul></div>
+   <div><h4>Popular apps</h4><ul><li><a href="https://play.google.com/store/apps/details?id=com.rmr.longscreen" target="_blank" rel="noopener">Scrollo</a></li><li><a href="https://play.google.com/store/apps/details?id=com.rmr.areameasure" target="_blank" rel="noopener">Area Measure</a></li><li><a href="https://play.google.com/store/apps/details?id=com.scootermanager.ride" target="_blank" rel="noopener">Ride Manager</a></li><li><a href="https://play.google.com/store/apps/details?id=com.airpro.pods" target="_blank" rel="noopener">AirPro Pods</a></li><li><a href="https://play.google.com/store/apps/details?id=com.rmrsolutions.zlinkcarplay" target="_blank" rel="noopener">CarLink</a></li><li><a href="https://play.google.com/store/apps/details?id=com.rmr.wifiqrscanner" target="_blank" rel="noopener">WiFi QR</a></li></ul></div>
+  </div>
+  <div class="bottom"><span>© 2026 RMR Solutions. All rights reserved.</span><span>Built for Android</span></div>
+ </div>
 </footer>
-
+<script>
+(function(){var h=document.querySelector('.hdr'),b=document.querySelector('.burger'),n=document.querySelector('.nav');
+function s(){h.classList.toggle('scrolled',scrollY>8)}s();addEventListener('scroll',s,{passive:true});
+if(b){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.innerHTML=o?b.dataset.c:b.dataset.m});
+n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.innerHTML=b.dataset.m;b.setAttribute('aria-expanded',false)})})}
+if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else{document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
+var tl=document.querySelectorAll('.toc a');if(tl.length&&'IntersectionObserver'in window){var m={};tl.forEach(function(a){m[a.getAttribute('href').slice(1)]=a});
+var o2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){tl.forEach(function(a){a.classList.remove('on')});var a=m[e.target.id];a&&a.classList.add('on')}})},{rootMargin:'-90px 0px -70% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(function(x){o2.observe(x)})}
+var d=document.querySelector('details.toc');if(d&&matchMedia('(min-width:901px)').matches)d.open=true;
+})();
+</script>
 </body>
 </html>
